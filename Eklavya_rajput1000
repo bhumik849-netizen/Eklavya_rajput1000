@@ -1,0 +1,36 @@
+import pyautogui
+import time
+import random
+
+# सुरक्षा के लिए: अगर माउस स्क्रीन के कोने में जाए तो प्रोग्राम रुक जाए
+pyautogui.FAILSAFE = True
+
+def human_like_move(x, y):
+    """
+    यह फ़ंक्शन माउस को सीधे ले जाने के बजाय 
+    इंसानों की तरह थोड़ा कर्व और रैंडम स्पीड में ले जाता है।
+    """
+    # इंसानों की तरह थोड़ा अलग-अलग समय (Duration) लेना
+    duration = random.uniform(0.8, 1.5)
+    
+    # tweening (EaseInOut) से मूवमेंट स्मूथ और नेचुरल लगता है
+    pyautogui.moveTo(x, y, duration=duration, tween=pyautogui.easeInOutQuad)
+
+# 3 सेकंड का टाइम ताकि आप स्क्रीन पर तैयार हो सकें
+print("स्क्रिप्ट 3 सेकंड में शुरू होगी...")
+time.sleep(3)
+
+# 1. इंसानों की तरह रैंडम पॉइंट पर मूव करना
+target_x = 500
+target_y = 700
+human_like_move(target_x, target_y)
+
+# 2. इंसानों की तरह क्लिक करने से पहले थोड़ा रुकना (Human delay)
+time.sleep(random.uniform(0.2, 0.5))
+pyautogui.click()
+
+# 3. इंसानों की तरह थोड़ा टाइप करना (हल्के गैप के साथ)
+text_to_type = "Hello World!"
+for char in text_to_type:
+    pyautogui.write(char)
+    time.sleep(random.uniform(0.05, 0.25))  # टाइपिंग स्पीड में थोड़ा रैंडम अंतर
